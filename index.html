@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillStacks - OpenClaw Skills & Tools</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 60px;
+            font-size: 1.2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 40px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+            border-color: #667eea;
+        }
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        .card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+        .arrow {
+            display: inline-block;
+            margin-top: 20px;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SkillStacks</h1>
+        <p class="subtitle">OpenClaw Skills, Tools & Resources</p>
+        
+        <div class="grid">
+            <a href="memory-bank.html" class="card">
+                <h2>Memory Bank</h2>
+                <p>AI-powered memory and note-taking system. Capture, organize, and retrieve your ideas with intelligent tagging and search.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+            
+            <a href="skill-page.html" class="card">
+                <h2>Skill Page</h2>
+                <p>Professional skill showcase and portfolio templates. Display your expertise with beautiful, conversion-optimized layouts.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+            
+            <a href="skill-animated.html" class="card">
+                <h2>Skill Page Animated</h2>
+                <p>Dynamic skill presentations with animations and interactions. Engage visitors with motion and modern web effects.</p>
+                <span class="arrow">Explore →</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

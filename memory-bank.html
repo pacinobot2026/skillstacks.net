@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Bank &mdash; Free OpenClaw Skill</title>
+  <meta name="description" content="Stop losing your best ideas, research, and insights. The Memory Bank skill gives your AI a searchable, growing knowledge base &mdash; free OpenClaw skill." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #a855f7;
+      --orange: #3b82f6;
+      --ink: #10203e;
+      --muted: #4b5b7a;
+      --line: rgba(16,32,62,.12);
+      --shadow: 0 18px 50px rgba(4,16,40,.22);
+      --radius: 24px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top, #4c1d95 0%, #1e1b4b 30%, #0f0a1f 76%);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
+
+    /* SCROLL ANIMATIONS */
+    .reveal, .reveal-left, .reveal-right {
+      opacity: 1;
+      transform: none;
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.hidden { opacity: 0; transform: translateY(32px); }
+    .reveal-left.hidden { opacity: 0; transform: translateX(-40px); }
+    .reveal-right.hidden { opacity: 0; transform: translateX(40px); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* HERO */
+    .hero { padding: 3rem 0 2rem; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: .45rem .8rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.13);
+      font-weight: 800;
+      letter-spacing: .03em;
+      font-size: .9rem;
+      margin-bottom: .5rem;
+    }
+    .headline {
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: .95;
+      letter-spacing: -.045em;
+      font-weight: 900;
+      margin: 1rem 0;
+    }
+    .sub {
+      font-size: 1.12rem;
+      max-width: 60ch;
+      color: rgba(255,255,255,.88);
+      margin-bottom: 1.4rem;
+    }
+    .bullets { display: grid; gap: .85rem; margin-bottom: 1.8rem; }
+    .bullet { display: flex; gap: .75rem; align-items: flex-start; }
+    .dot {
+      width: 1.4rem; height: 1.4rem; flex: 0 0 auto;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      display: grid; place-items: center;
+      color: #10203e; font-size: .8rem; font-weight: 900; margin-top: .15rem;
+    }
+
+    /* VIDEO */
+    .video-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+      background: #0d1a3a;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+    .video-wrap iframe { width: 100%; aspect-ratio: 16/9; display: block; border: none; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 56px; padding: 0 1.6rem; border-radius: 999px;
+      font-weight: 900; font-size: 1rem; font-family: inherit;
+      cursor: pointer; border: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+      width: 100%;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0,0,0,.25);
+      box-shadow: 0 14px 32px rgba(168,85,247,.35);
+    }
+    .btn-primary:hover { box-shadow: 0 18px 40px rgba(168,85,247,.55); }
+    .micro { font-size: .94rem; color: rgba(255,255,255,.8); text-align: center; }
+    .cta-col { display: flex; flex-direction: column; gap: .6rem; }
+
+    /* PAIN CARDS */
+    .pain-row { padding: 1.2rem 0 2rem; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+    .box {
+      padding: 1.25rem; border-radius: 20px; background: #fff;
+      border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink);
+    }
+    .box h3 { margin: .2rem 0 .5rem; font-size: 1rem; font-weight: 800; }
+    .box p { font-size: .95rem; color: var(--muted); line-height: 1.55; }
+
+    /* BOTTOM BAND */
+    .bottom-row { padding: 0 0 3rem; }
+    .bottom-card {
+      background: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius); box-shadow: var(--shadow); color: var(--ink); padding: 1.4rem;
+    }
+    .band-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1rem; align-items: center; }
+    .band-grid h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.02;
+      letter-spacing: -.03em; font-weight: 900; margin-bottom: 1rem; color: var(--ink);
+    }
+    .band-grid p { font-size: .95rem; color: var(--muted); margin-bottom: 1.4rem; line-height: 1.55; }
+    .stack { display: grid; gap: .9rem; }
+    .stack .box h3 { font-size: .95rem; }
+    .stack .box p { font-size: .88rem; }
+
+    /* BANNER SECTIONS */
+    .banner-section { padding: 3.5rem 0; }
+    .banner-section img {
+      width: 100%; display: block; border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .banner-section img:hover { transform: translateY(-4px); box-shadow: 0 32px 72px rgba(0,0,0,.6); }
+
+    /* ACCESS BUTTON CARD */
+    .access-card {
+      margin-top: 1.5rem;
+      border-radius: 20px;
+      padding: 1.6rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .access-card:hover { transform: translateY(-3px); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    .access-card.dark { background: rgba(10,15,40,.85); }
+    .access-card.light { background: rgba(30,20,70,.9); color: #fff; }
+    .access-card.purple { background: rgba(20,10,50,.9); }
+    .access-card h3 { font-size: 1.4rem; font-weight: 900; letter-spacing: -.02em; }
+    .access-card p { font-size: .9rem; opacity: .7; }
+
+    /* POPUP OVERLAY */
+    .popup-overlay {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,.8); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .popup-overlay.open { display: flex; }
+
+    /* POPUP */
+    .popup {
+      background: linear-gradient(160deg, #0d1f52 0%, #07122e 100%);
+      border: 1px solid rgba(100,140,255,.25);
+      border-radius: 32px;
+      width: min(580px, 100%);
+      position: relative;
+      box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(100,150,255,.15), inset 0 1px 0 rgba(255,255,255,.08);
+      animation: popIn .3s cubic-bezier(.175,.885,.32,1.275);
+      overflow: hidden;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.92) translateY(16px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .popup::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--orange), #ff4eb8, #a855f7);
+    }
+
+    .popup-close {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+      cursor: pointer; color: rgba(255,255,255,.6); font-size: 1rem;
+      display: grid; place-items: center;
+      transition: background .15s, color .15s; z-index: 1;
+    }
+    .popup-close:hover { background: rgba(255,255,255,.15); color: #fff; }
+
+    .popup-header { padding: 2.2rem 2.2rem 0; text-align: center; }
+
+    .popup-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .4rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,180,0,.15), rgba(255,122,0,.1));
+      color: var(--gold); font-size: .8rem; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase;
+      border: 1px solid rgba(255,180,0,.25);
+      margin-bottom: 1.2rem;
+    }
+
+    .popup-header h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 900; line-height: 1.1; letter-spacing: -.03em;
+      margin-bottom: .6rem;
+    }
+    .popup-header p { font-size: .95rem; color: rgba(255,255,255,.6); line-height: 1.5; }
+
+    .popup-perks { display: grid; gap: .6rem; padding: 1.4rem 2.2rem; }
+
+    .perk {
+      display: flex; align-items: center; gap: .85rem;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px; padding: .85rem 1rem;
+      transition: background .15s;
+    }
+    .perk:hover { background: rgba(255,255,255,.08); }
+
+    .perk-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.2rem;
+    }
+    .perk-icon.gold { background: linear-gradient(135deg, rgba(255,180,0,.2), rgba(255,122,0,.15)); }
+    .perk-icon.blue { background: linear-gradient(135deg, rgba(50,120,255,.25), rgba(30,80,200,.2)); }
+    .perk-icon.purple { background: linear-gradient(135deg, rgba(168,85,247,.25), rgba(109,40,217,.2)); }
+    .perk-icon.green { background: linear-gradient(135deg, rgba(20,184,106,.25), rgba(5,150,105,.2)); }
+
+    .perk-text strong { display: block; font-size: .95rem; font-weight: 800; }
+    .perk-text span { font-size: .82rem; color: rgba(255,255,255,.5); }
+
+    .popup-form-area { padding: 0 2.2rem 2.2rem; }
+    .popup-form { display: grid; gap: .7rem; }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+
+    .popup-form input {
+      width: 100%; padding: .9rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #fff; font-size: .95rem; font-family: inherit;
+      transition: border-color .15s, background .15s;
+      outline: none;
+    }
+    .popup-form input::placeholder { color: rgba(255,255,255,.3); }
+    .popup-form input:focus { border-color: rgba(100,150,255,.5); background: rgba(255,255,255,.1); }
+
+    .popup-submit {
+      width: 100%; padding: 1.05rem; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #10203e; font-size: 1.05rem; font-weight: 900;
+      font-family: inherit; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255,122,0,.35);
+      transition: transform .15s, box-shadow .15s;
+      margin-top: .2rem; letter-spacing: .01em;
+    }
+    .popup-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,122,0,.5); }
+    .popup-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    .popup-fine { font-size: .76rem; color: rgba(255,255,255,.3); text-align: center; margin-top: .6rem; }
+
+    .popup-success { display: none; padding: 3rem 2.2rem; text-align: center; }
+    .success-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, #13b86a, #0d9455);
+      display: grid; place-items: center; margin: 0 auto 1.2rem;
+      font-size: 2rem;
+      box-shadow: 0 8px 28px rgba(19,184,106,.4);
+    }
+    .popup-success h3 { font-size: 1.8rem; font-weight: 900; margin-bottom: .5rem; }
+    .popup-success p { color: rgba(255,255,255,.6); font-size: 1rem; line-height: 1.5; }
+
+    footer { padding: 0 0 2.4rem; text-align: center; color: rgba(255,255,255,.25); font-size: .85rem; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .cols-3, .band-grid { grid-template-columns: 1fr; }
+      .input-row { grid-template-columns: 1fr; }
+      .popup-header, .popup-perks, .popup-form-area { padding-left: 1.4rem; padding-right: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+
+        <!-- LEFT -->
+        <div class="reveal-left">
+          <span class="eyebrow">&#x1F9E0; Free OpenClaw Skill</span>
+          <h1 class="headline">Your AI finally <em>remembers everything.</em></h1>
+          <p class="sub">Get <strong>The Memory Bank Skill</strong> &mdash; a free OpenClaw Skill for anyone who wants their AI to actually <em>know</em> their business, content, and context without starting over every session.</p>
+          <div class="bullets">
+            <div class="bullet">
+              <div class="dot">&#x1F4E5;</div>
+              <span>Feed it a workshop, a PDF, a URL &mdash; and it <strong>stores it forever in an organized knowledge base</strong>.</span>
+            </div>
+            <div class="bullet">
+              <div class="dot">&#x1F4AC;</div>
+              <span>Ask questions about anything you&#39;ve stored and get <strong>instant, intelligent answers</strong> pulled from YOUR content.</span>
+            </div>
+            <div class="bullet">
+              <div class="dot">&#x26A1;</div>
+              <span>Every session your AI gets smarter &mdash; <strong>no more repeating context, no more starting over</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: video + CTA -->
+        <div class="reveal-right">
+          <div class="video-wrap">
+            <iframe
+              src="https://player.vimeo.com/video/1190855162?badge=0&autopause=0&player_id=0&app_id=58479"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+              title="Memory Bank Skill Demo"
+            ></iframe>
+          </div>
+          <div class="cta-col">
+            <button class="btn btn-primary" onclick="downloadSkill()">Get the Free Skill Now &#x1F389;</button>
+            <span class="micro">Instant access &mdash; no credit card required</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM BAND -->
+  <div class="bottom-row">
+    <div class="wrap">
+      <div class="bottom-card reveal">
+        <div class="band-grid">
+          <div>
+            <h2>Stop losing great ideas the moment your session ends.</h2>
+            <p>Memory Bank gives your AI a permanent, searchable brain &mdash; workshops, research, training, notes. All organized. Always there.</p>
+            <button class="btn btn-primary" style="max-width:280px;" onclick="downloadSkill()">Install Memory Bank Free &#x1F4E5;</button>
+          </div>
+          <div class="stack">
+            <div class="box">
+              <h3>&#x1F4C8; Grows with you</h3>
+              <p>Every source you add makes your AI smarter and more useful.</p>
+            </div>
+            <div class="box">
+              <h3>&#x1F4C4; Any format</h3>
+              <p>URLs, pasted text, PDFs, transcripts &mdash; Memory Bank handles them all.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNER 1: CLAW LAUNCHER -->
+  <section class="banner-section" style="background:#000;">
+    <div class="wrap">
+      <img src="https://global-control.s3.wasabisys.com/843b8739_b87a_4ef4_b2db_33c81994f0f4" alt="Claw Launcher" onclick="openPopup()" style="cursor:pointer;" />
+      <div class="access-card dark" onclick="openPopup()">
+        <h3>&#x1F4E5; Get Memory Bank Free</h3>
+        <p>Download the skill, install it in Claw Launcher, and start feeding it your content today.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER 2: MEMBERSHIP -->
+  <section class="banner-section" style="background:#EEEFFB;">
+    <div class="wrap">
+      <img src="https://global-control.s3.wasabisys.com/f5214837_61fb_48bc_b53f_4ffd8d93c846" alt="OpenClaw Membership" onclick="openPopup()" style="cursor:pointer;" />
+      <div class="access-card light" onclick="openPopup()">
+        <h3>&#x1F393; Join the Members Area</h3>
+        <p>Training on using Memory Bank to store workshops, courses, and research.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER 3: SUMMIT -->
+  <section class="banner-section" style="background:#130a2a;">
+    <div class="wrap">
+      <img src="https://global-control.s3.wasabisys.com/c88df146_1f7c_4c6f_b4a0_e949ff5bbaaa" alt="OpenClaw Summit" onclick="openPopup()" style="cursor:pointer;" />
+      <div class="access-card purple" onclick="openPopup()">
+        <h3>&#x1F3A5; Watch the Summit Replays</h3>
+        <p>See how OpenClaw users are using Memory Bank in their businesses.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>&copy; 2026 &middot; All rights reserved</footer>
+
+  <!-- POPUP -->
+  <div class="popup-overlay" id="popup-overlay" onclick="closeOnOverlay(event)">
+    <div class="popup">
+      <button class="popup-close" onclick="closePopup()">&#x2715;</button>
+
+      <div id="popup-form-wrap">
+        <div class="popup-header">
+          <div class="popup-badge">&#x1F381; Free &mdash; No Credit Card Required</div>
+          <h2>Install Memory Bank.<br/>Build Your AI Brain Today.</h2>
+          <p>Enter your details below and you&#39;ll get instant access to all of this &mdash; free.</p>
+        </div>
+
+        <div class="popup-perks">
+          <div class="perk">
+            <div class="perk-icon gold">&#x1F680;</div>
+            <div class="perk-text">
+              <strong>Memory Bank Skill</strong>
+              <span>Your AI gets a permanent, searchable knowledge base &mdash; fed by your content</span>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon blue">&#x1F4BB;</div>
+            <div class="perk-text">
+              <strong>Claw Launcher</strong>
+              <span>The app that runs every OpenClaw skill you&#39;ll ever own &mdash; free</span>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon purple">&#x1F393;</div>
+            <div class="perk-text">
+              <strong>OpenClaw Members Area</strong>
+              <span>Step-by-step training on getting real results with Memory Bank</span>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon green">&#x1F3AF;</div>
+            <div class="perk-text">
+              <strong>Enrolled in the Next OpenClaw Summit</strong>
+              <span>You&#39;re automatically registered for the upcoming live event</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="popup-form-area">
+          <form class="popup-form" onsubmit="submitPopup(event)">
+            <div class="input-row">
+              <input type="text" id="popup-fname" placeholder="First Name" required autocomplete="given-name" />
+              <input type="text" id="popup-lname" placeholder="Last Name" autocomplete="family-name" />
+            </div>
+            <input type="email" id="popup-email" placeholder="Email Address" required autocomplete="email" />
+            <button type="submit" class="popup-submit" id="popup-btn">Yes! Install My Free Skill &#x26A1;</button>
+            <p class="popup-fine">&#x1F512; Your info is safe. No spam, ever. Unsubscribe anytime.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="popup-success" id="popup-success">
+        <div class="success-icon">&#x2705;</div>
+        <h3>You&#39;re In!</h3>
+        <p>Your download is starting now. Check your inbox &mdash; your access to Claw Launcher, Members Area, and Summit Replays is on the way!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DROPBOX_URL = 'https://www.dropbox.com/scl/fi/vq1rjpk0w74swyl1k1a4o/memory-bank.zip?rlkey=35lzw9hc9ram9jq40ln1q5bvw&dl=1';
+
+    function downloadSkill() {
+      const link = document.createElement('a');
+      link.href = DROPBOX_URL;
+      link.download = 'memory-bank.zip';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function openPopup() {
+      document.getElementById('popup-form-wrap').style.display = 'block';
+      document.getElementById('popup-success').style.display = 'none';
+      document.getElementById('popup-btn').disabled = false;
+      document.getElementById('popup-btn').textContent = 'Yes! Install My Free Skill \u26A1';
+      document.getElementById('popup-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePopup() {
+      document.getElementById('popup-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeOnOverlay(e) {
+      if (e.target === document.getElementById('popup-overlay')) closePopup();
+    }
+
+    async function submitPopup(e) {
+      e.preventDefault();
+      const btn = document.getElementById('popup-btn');
+      const firstName = document.getElementById('popup-fname').value.trim();
+      const lastName  = document.getElementById('popup-lname').value.trim();
+      const email     = document.getElementById('popup-email').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Getting Your Access Ready...';
+
+      try {
+        await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ firstName, lastName, email })
+        });
+      } catch (err) { console.error('Subscribe error:', err); }
+
+      document.getElementById('popup-form-wrap').style.display = 'none';
+      document.getElementById('popup-success').style.display = 'block';
+
+      setTimeout(() => {
+        window.location.href = 'https://www.dropbox.com/scl/fi/vq1rjpk0w74swyl1k1a4o/memory-bank.zip?rlkey=35lzw9hc9ram9jq40ln1q5bvw&dl=1';
+      }, 2000);
+
+      setTimeout(closePopup, 4000);
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopup(); });
+
+    // SCROLL REVEAL - elements start visible, animate in on scroll
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    revealEls.forEach(el => el.classList.add('hidden'));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('hidden');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
